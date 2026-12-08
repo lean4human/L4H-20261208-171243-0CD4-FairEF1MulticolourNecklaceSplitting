@@ -24,6 +24,30 @@
           "value": "定理 3.3 给出了最坏情形下所需切割次数的下界 (t − 1)(k + 1)。若猜想成立，则在各色珠子精确均分且满足去一珠无嫉妒性的条件下，对所有 t ≥ 3、k ≥ 2，最坏情形所需的切割次数恰为该下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty input has an empty owner map, empty fibres and zero counts, valuations and cuts. The cut count excludes the wrap-around gap. Zero-valued beads and zero-sized colour fibres are admitted.",
+        "correspondence": {
+          "conclusion": "A single assignment is required to satisfy all exact per-colour quotas, the ordered-pair EF1 inequalities, and the inclusive cut limit (t−1)(k+1).",
+          "correspondence": "Labelling positions and bundles yields a colour map, a value map, and one owner map. Conversely, the fibres of a Lean owner map yield the labelled bundles. Counting colour intersections, summing and maximizing within fibres, and counting owner changes recover the three requirements in Definition 1.1. A palette with unused labels reduces to the represented-colour formulation by padding with t zero-valued beads per missing label in a suffix and deleting that suffix from the result. The original counts, totals and maxima are preserved and the remaining cut count can only decrease.",
+          "definitions": "Beads are ordered positions. Their colours and values are functions on positions. An owner function gives labelled bundle fibres. The valuation is summed over each fibre. The EF1 offset is its largest bead value or zero for an empty fibre. Cuts are changes of owner between consecutive positions.",
+          "hypotheses": "A finite open necklace, t≥3 labelled recipients, k≥2 colours, divisibility by t of the count of each colour, and a common additive valuation from nonnegative real bead values.",
+          "reviewer": "site-review-ey4_JeeIaHrEYfSjRWEkCrXbtcG3GTKfHNyr3RLU1OU",
+          "scope": "This is the multicolour and multirecipient range of Conjecture 1.2. The one-colour range in §6.1, the bisection cases, and the variant conditions of Questions 4.11, 6.1 and 6.2 have their own scopes.",
+          "source_statement": "Definition 1.1 and Conjecture 1.2 of arXiv:2612.09956v1, printed p. 2, in the range t≥3 and k≥2 explicitly left open in §6.2, printed p. 24."
+        },
+        "dependencies": "The source uses §1.1, Definition 1.1, Conjecture 1.2 and the scope statement of §6.2. The Lean target uses finite types, finite sets, their sums and maxima, natural arithmetic, and real order. Theorem 3.3 is context for sharpness.",
+        "domains": "Finite linearly ordered positions in Fin n, colour labels in Fin k, recipient labels in Fin t, and common nonnegative real values.",
+        "evidence": {
+          "audit_sha256": "78be09912b2c01c13a149e90c7d8cd95d57e5d15bcfdc7a2f1d180b46e581869",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32b05a37c0aedd7d15721f67c747d73157085e4582c93fb007020cda247df3d9"
+        },
+        "nonvacuity": "Theorem 3.3 applies throughout the registered range. For each admissible t and k its k−1 monochromatic blocks of length t and last block of length t², with value 1 on the final t beads, give a family with admissible counts and the full necessary budget.",
+        "preparer": "site-publication-7d2bd7f8cc64d2cad5138d66c832ec7316e6633a",
+        "reviewer": "site-review-ey4_JeeIaHrEYfSjRWEkCrXbtcG3GTKfHNyr3RLU1OU",
+        "source_sha256": "a2cbb85b5889203d0972f05111b59ce016e0fae03d62f61b7c84994a4fa70b22",
+        "target_digest": "c5754c904156ab0a3327b68e43d883ac4520282c403265ab23d0e44f90fdd2cb"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "7d2bd7f8cc64d2cad5138d66c832ec7316e6633a",
         "sha256": "a2cbb85b5889203d0972f05111b59ce016e0fae03d62f61b7c84994a4fa70b22"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c5754c904156ab0a3327b68e43d883ac4520282c403265ab23d0e44f90fdd2cb"
     }
   }
