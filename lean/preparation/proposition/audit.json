@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the owner function is empty, each count and sum is zero, and the cut predicate counts zero gaps. The cases t = 3 and k = 2 are included.",
+      "clause": "finite-open-necklace",
+      "conclusion": "Every admissible necklace in this range needs a splitting meeting all three requirements in the same witness.",
+      "definitions": "Fin n labels bead positions in their linear order. Fin k labels colours and Fin t labels recipients.",
+      "dependencies": "The linear order comes from the open necklace in §1.1. Conjecture 1.2 and §6.2 give the stated range.",
+      "hypotheses": "The theorem is restricted to t at least three and k at least two, as in §6.2.",
+      "nonvacuity": "For each permitted t and k, taking one block of size t for each of k colours meets the count assumptions.",
+      "quantifiers": "All natural lengths n, palette sizes k and recipient counts t are quantified. The bounds admit precisely the specified positive integer counts.",
+      "scope_and_credit": "The four paper authors pose Conjecture 1.2. This registration takes the multirecipient and multicolour branch isolated in §6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unused label has cardinality zero. If the phrase k colours requires every label to occur, append t zero-valued beads of each missing colour at the right end. Restriction to the original prefix preserves all requirements and the same k budget.",
+      "clause": "colour-multiplicities",
+      "conclusion": "The assumptions make each colour class eligible for exact equal division among t recipients.",
+      "definitions": "necklaceColourClass filters the finite set of positions by equality of their colour to c, so its cardinality counts beads with multiplicity by position.",
+      "dependencies": "The colour multiplicity condition is explicit in Conjecture 1.2. Nonnegative valuations and Definition 1.1 justify the zero-padding correspondence.",
+      "hypotheses": "Divisibility is imposed on every colour class of the given open necklace.",
+      "nonvacuity": "For each colour, any nonnegative multiple of t is allowed. Positive counts t, 2t and larger all occur in admissible inputs.",
+      "quantifiers": "For each colour c in Fin k, its number of occurrences is divisible by t.",
+      "scope_and_credit": "The original conjecture prescribes divisibility for each colour separately. The finite-palette representation preserves the universal assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values may be zero or repeated. Zero-valued beads still count toward colour quotas and may affect cuts.",
+      "clause": "common-valuation",
+      "conclusion": "The splitting must be EF1 under the specified valuation.",
+      "definitions": "The same value function is used in the finite sum for each bundle and in each bundle maximum.",
+      "dependencies": "Section 1.2 and Definition 1.1 give the common valuation and its additive bundle values.",
+      "hypotheses": "All bead values are nonnegative real numbers and all recipients use their additive extension.",
+      "nonvacuity": "The domain includes arbitrary nonnegative real weights, including unequal values among beads of the same colour.",
+      "quantifiers": "One real-valued function on bead positions is chosen arbitrarily before choosing the splitting. The nonnegativity hypothesis applies to every position.",
+      "scope_and_credit": "Shared valuations are part of Conjecture 1.2. Question 6.2 asks about recipient-specific valuations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty necklace has empty bundles. If any colour has positive count, divisibility and the equalities give every recipient at least one bead of that colour.",
+      "clause": "fair-partition",
+      "conclusion": "Every position is assigned to exactly one recipient and each recipient receives the same number of each colour.",
+      "definitions": "The preimages of owner are pairwise disjoint and cover the positions. Their intersections with each colour class give exactly the counts in Definition 1.1.",
+      "dependencies": "Definition 1.1 supplies the t-splitting and fairness. Finset filters and intersections implement the fibres and restrictions.",
+      "hypotheses": "The colour count and valuation hypotheses from Conjecture 1.2 precede the existential quantifier.",
+      "nonvacuity": "A class of t beads forces one per recipient. A class of qt beads forces exactly q per recipient, since the fibres partition the whole class.",
+      "quantifiers": "There is one owner function for each admissible input. Equality is required for all colours and all pairs of labels.",
+      "scope_and_credit": "This is the exact per-colour fairness component in Conjecture 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty bundle has sum and maximum zero. For a singleton the reduced total is zero. A repeated maximum gives the same reduced total whichever maximum bead is removed.",
+      "clause": "pairwise-ef1",
+      "conclusion": "The total value of j after subtracting its most valuable bead is at most the total value of i, as in Definition 1.1.",
+      "definitions": "The sum is the total valuation of a fibre. For a nonempty fibre, sup prime of its individual values is their attained maximum.",
+      "dependencies": "Definition 1.1 supplies the formula and the empty convention. Finset sums and sup prime use the usual order on the reals.",
+      "hypotheses": "A single common nonnegative valuation is used throughout. The same ownership witness determines both bundle totals and both colour counts.",
+      "nonvacuity": "The numerical test can fail for exactly colour-balanced allocations, since one bundle can hold several valuable beads while another holds only zeros.",
+      "quantifiers": "EF1 is required for all ordered pairs of recipients in the same partition that meets the colour quotas.",
+      "scope_and_credit": "The conjecture uses the EF1 criterion of Definition 1.1. Question 6.1 separately discusses a global maximum approximation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last position has no successor in Fin n. At n = 0 or n = 1 there are no gaps.",
+      "clause": "open-cut-count",
+      "conclusion": "Each owner change at a genuine consecutive gap contributes exactly one and every other position contributes zero.",
+      "definitions": "necklaceCutCount counts the positions at which the owner changes before the next bead. This is the minimum number of cuts that realizes the assignment.",
+      "dependencies": "Definition 1.1 identifies the cut count with adjacent changes of bundle.",
+      "hypotheses": "The necklace is open and the cut count uses its given order.",
+      "nonvacuity": "On t positions given distinct labels all t−1 gaps count. Equal neighbouring labels contribute zero.",
+      "quantifiers": "For each bead position whose successor belongs to Fin n the predicate compares their two owner labels.",
+      "scope_and_credit": "The open necklace and adjacent-gap definition follow the four authors’ §1.1 and Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lowest permitted values, t = 3 and k = 2, give a bound of six cuts. In particular zero cuts satisfy the budget on an empty input.",
+      "clause": "uniform-cut-budget",
+      "conclusion": "At most (t−1)(k+1) cuts are allowed, including equality.",
+      "definitions": "The number of cuts is a natural number. Natural subtraction agrees with integer subtraction at t≥3.",
+      "dependencies": "Conjecture 1.2 sets the upper bound. Theorem 3.3 proves the matching lower bound. The experiments and open status for this range are recorded in §6.2.",
+      "hypotheses": "Both cutoff parameters are the same t and k as in the input and its colour quotas.",
+      "nonvacuity": "Theorem 3.3 constructs, for each t and k, a necklace whose fair EF1 partitions require at least this many cuts.",
+      "quantifiers": "The bound applies to the same assignment that is fair and EF1 for each admissible input.",
+      "scope_and_credit": "Alon, Grabarz, Grytczuk and Więcławska give the lower bound and ask for the upper bound. Theorem 1.3 and the later flip-walk result concern two recipients.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32b05a37c0aedd7d15721f67c747d73157085e4582c93fb007020cda247df3d9",
+  "repository": "lean4human/L4H-20261208-171243-0CD4-FairEF1MulticolourNecklaceSplitting",
+  "reviewer_operation": "site-review-ey4_JeeIaHrEYfSjRWEkCrXbtcG3GTKfHNyr3RLU1OU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF identifies the four authors and states the conjecture on p. 2. Section 6.2 on p. 24 leaves exactly the registered range open in that version. Definition 1.1 supplies the two fairness conditions and the cut metric. The frozen manuscript and target preserve each assumption, quantifier and bound. Labelling positions and bundles yields a colour map, a value map, and one owner map. Conversely, the fibres of a Lean owner map yield the labelled bundles. Counting colour intersections, summing and maximizing within fibres, and counting owner changes recover the three requirements in Definition 1.1. A palette with unused labels reduces to the represented-colour formulation by padding with t zero-valued beads per missing label in a suffix and deleting that suffix from the result. The original counts, totals and maxima are preserved and the remaining cut count can only decrease. Theorem 3.3 is a lower bound for a specified family. Theorem 1.3 and the fixed TrureTuring complement-walk theorem cover bisections. Section 6.2 gives experiments for the registered range.",
+  "source_digest": "a2cbb85b5889203d0972f05111b59ce016e0fae03d62f61b7c84994a4fa70b22",
+  "target_id": "proposition"
+}
