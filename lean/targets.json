@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-171243-0CD4-FairEF1MulticolourNecklaceSplitting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t \\geq 3$ and $k \\geq 2$ be integers. Consider a finite open necklace $x_1,\\ldots,x_n$ with each bead coloured in one of $k$ colours and with the number of beads of each colour divisible by $t$. Each bead $x$ has a nonnegative real value $v(x)$ shared by all recipients.\n\nShow that the beads can be partitioned into $t$ labelled bundles $B_1,\\ldots,B_t$ with the same number of beads of each colour in every bundle and with at most $(t-1)(k+1)$ cuts. A cut is counted at each pair of consecutive positions $x_r,x_{r+1}$ assigned to different bundles, for $1 \\leq r < n$.\n\nThe partition must also be envy-free up to one bead (EF1), meaning that for every ordered pair of recipients $i,j$,\n$$v(B_i) \\geq v(B_j)-M(B_j),$$\nwhere $v(B)=\\sum_{x\\in B}v(x)$ and $M(B)$ is the largest bead value in $B$, with $M(\\varnothing)=0$.",
+          "title": "Fair multicolour necklace splitting with envy-freeness up to one bead (Alon–Grabarz–Grytczuk–Więcławska Conjecture 1.2)",
+          "value": "Theorem 3.3 supplies a worst-case lower bound of (t − 1)(k + 1) cuts. A proof would identify the exact worst-case cut count for every t ≥ 3 and k ≥ 2 under both exact colour quotas and envy-freeness up to one bead."
+        },
+        "zh": {
+          "statement": "设 $t \\geq 3$ 和 $k \\geq 2$ 是整数。给定一条有限的开口项链 $x_1,\\ldots,x_n$，每颗珠子的颜色取自 $k$ 种颜色，每种颜色的珠子数均可被 $t$ 整除。每颗珠子 $x$ 有一个非负实数价值 $v(x)$，所有分配对象使用同一估值。\n\n证明可以把全部珠子划分为 $t$ 份 $B_1,\\ldots,B_t$，使得每种颜色在各份中的珠子数相同，且切割次数至多为 $(t-1)(k+1)$。对每个满足 $1\\leq r<n$ 的 $r$，若相邻的珠子 $x_r,x_{r+1}$ 被分到不同份，就计一次切割。\n\n分割还须满足去除至多一颗珠子后的无嫉妒性（EF1），即对任意有序对 $i,j$，\n$$v(B_i) \\geq v(B_j)-M(B_j),$$\n其中 $v(B)=\\sum_{x\\in B}v(x)$，$M(B)$ 为 $B$ 中价值最高的珠子的价值，并约定 $M(\\varnothing)=0$。",
+          "title": "多色项链的公平分割与去一珠无嫉妒性（Alon–Grabarz–Grytczuk–Więcławska 猜想 1.2）",
+          "value": "定理 3.3 给出了最坏情形下所需切割次数的下界 (t − 1)(k + 1)。若猜想成立，则在各色珠子精确均分且满足去一珠无嫉妒性的条件下，对所有 t ≥ 3、k ≥ 2，最坏情形所需的切割次数恰为该下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "arXiv:2612.09956v1, Conjecture 1.2 and Definition 1.1 (p. 2), multicolour and multirecipient branch in §6.2 (p. 24)",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk, and Więcławska posed the conjecture and proved that (t − 1)(k + 1) cuts can be necessary (Theorem 3.3). Section 6.2 explicitly leaves the matching upper bound open for t ≥ 3 and k ≥ 2.",
+        "revision": "7d2bd7f8cc64d2cad5138d66c832ec7316e6633a",
+        "sha256": "a2cbb85b5889203d0972f05111b59ce016e0fae03d62f61b7c84994a4fa70b22"
+      },
+      "state": "preparing",
+      "target_digest": "c5754c904156ab0a3327b68e43d883ac4520282c403265ab23d0e44f90fdd2cb"
+    }
+  }
 }
